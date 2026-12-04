@@ -385,6 +385,6 @@
 /* Fade between dark and light mode (see ThemeToggle). */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 450ms;
+  animation-duration: 1200ms;
   animation-timing-function: ease-in-out;
 }
