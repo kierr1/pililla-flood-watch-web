@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ThemeToggle from "@/components/layout/ThemeToggle";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Satellite, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -117,6 +118,7 @@ export default function Auth() {
 
   return (
     <div className="min-h-screen grid place-items-center p-4 bg-background">
+      <ThemeToggle className="fixed right-4 top-4" />
       <div className="w-full max-w-md">
         <Link to="/" className="flex items-center gap-3 justify-center mb-6">
           <div className="h-10 w-10 rounded grid place-items-center bg-primary/15 border border-primary/40 shadow-glow">
@@ -220,8 +222,7 @@ function Field({
         required={required}
         minLength={minLength}
         placeholder={placeholder}
-        style={{ color: "#000000" }}
-        className="mt-1 w-full px-3 py-2 rounded bg-surface-0 border border-primary/20 focus:border-primary/60 focus:outline-none focus:ring-1 focus:ring-primary/40 mono-font text-sm text-black placeholder:text-muted-foreground/60"
+        className="mt-1 w-full px-3 py-2 rounded bg-surface-0 border border-primary/20 focus:border-primary/60 focus:outline-none focus:ring-1 focus:ring-primary/40 mono-font text-sm text-foreground placeholder:text-muted-foreground/60"
       />
     </label>
   );

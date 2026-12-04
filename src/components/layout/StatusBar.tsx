@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X, Satellite, Activity, LogIn, LogOut, Shield, User as UserIcon, Sun, Moon } from "lucide-react";
+import { Menu, X, Satellite, Activity, LogIn, LogOut, Shield, User as UserIcon } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
@@ -12,31 +13,12 @@ interface Props {
 
 export default function StatusBar({ onMenuToggle, navOpen }: Props) {
   const [now, setNow] = useState(new Date());
-  const [isDark, setIsDark] = useState(() => {
-    try {
-      return localStorage.getItem("flood-ops-theme") !== "light";
-    } catch {
-      return true;
-    }
-  });
   const { user, isAdmin, signOut } = useAuth();
 
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(t);
   }, []);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("dark", isDark);
-    root.classList.toggle("light", !isDark);
-    root.style.colorScheme = isDark ? "dark" : "light";
-    try {
-      localStorage.setItem("flood-ops-theme", isDark ? "dark" : "light");
-    } catch {
-      // Theme remains active for the current page if storage is unavailable.
-    }
-  }, [isDark]);
 
   const utc = now.toISOString().replace("T", " ").slice(0, 19) + " UTC";
   const local = now.toLocaleTimeString("en-PH", { hour12: false }) + " PHT";
@@ -78,18 +60,7 @@ export default function StatusBar({ onMenuToggle, navOpen }: Props) {
           </div>
         </div>
 
-        <Button
-          type="button"
-          size="sm"
-          variant="outline"
-          onClick={() => setIsDark(value => !value)}
-          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-          title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-          className="shrink-0 gap-2 border-primary/30 bg-primary/5 text-primary hover:bg-primary/15"
-        >
-          {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          <span className="hidden sm:inline">{isDark ? "Light mode" : "Dark mode"}</span>
-        </Button>
+        <ThemeToggle />
 
         {/* Auth */}
         <div className="flex items-center gap-2 ml-1">

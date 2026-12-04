@@ -23,6 +23,14 @@
     <meta name="twitter:description" content="Real-time flood monitoring and evacuation system powered by AI." />
     <meta name="twitter:image" content="/preview.png" />
 
+    <!-- Apply the saved theme before the app loads, to avoid a flash -->
+    <script>
+      try {
+        document.documentElement.classList.add(localStorage.getItem("flood-ops-theme") === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
   </head>
 
   <body>

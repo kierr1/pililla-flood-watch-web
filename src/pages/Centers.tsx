@@ -323,7 +323,7 @@ function CenterField({
         max={max}
         step={step}
         required={required}
-        className="mt-1 w-full rounded border border-primary/20 bg-surface-0 px-3 py-2 text-sm text-black focus:border-primary/60 focus:outline-none"
+        className="mt-1 w-full rounded border border-primary/20 bg-surface-0 px-3 py-2 text-sm text-foreground focus:border-primary/60 focus:outline-none"
       />
     </label>
   );

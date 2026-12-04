@@ -259,8 +259,7 @@ function Field({ label, value, onChange, type = "text", required, placeholder }:
     <label className="block">
       <span className="mono-label">{label}</span>
       <input type={type} value={value} onChange={e => onChange(e.target.value)} required={required} placeholder={placeholder}
-        style={{ color: "#000000" }}
-        className="mt-1 w-full px-3 py-2 rounded bg-surface-0 border border-primary/20 focus:border-primary/60 focus:outline-none mono-font text-sm placeholder:text-black/40" />
+        className="mt-1 w-full px-3 py-2 rounded bg-surface-0 border border-primary/20 focus:border-primary/60 focus:outline-none mono-font text-sm placeholder:text-muted-foreground" />
     </label>
   );
 }
@@ -270,7 +269,6 @@ function SelectField({ label, value, onChange, options }: { label: string; value
     <label className="block">
       <span className="mono-label">{label}</span>
       <select value={value} onChange={e => onChange(e.target.value)}
-        style={{ color: "#000000" }}
         className="mt-1 w-full px-3 py-2 rounded bg-surface-0 border border-primary/20 focus:border-primary/60 focus:outline-none mono-font text-sm">
         {options.map(o => <option key={o} value={o}>{o}</option>)}
       </select>

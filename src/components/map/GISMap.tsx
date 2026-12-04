@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef, useState } from "react";
+import { useTheme } from "next-themes";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.heat";
@@ -91,6 +92,7 @@ function GISMap({
   centers = [],
   onReady,
 }: Props) {
+  const { resolvedTheme } = useTheme();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const tileRef = useRef<L.TileLayer | null>(null);
@@ -165,14 +167,15 @@ function GISMap({
       tileRef.current = null;
     }
     const cfg = TILE_LAYERS[baseMap === "satellite" ? "satellite" : styleVariant];
-    tileRef.current = L.tileLayer(cfg.url, {
+    const url = cfg === TILE_LAYERS.dark && resolvedTheme === "light" ? cfg.url.replace("dark_all", "light_all") : cfg.url;
+    tileRef.current = L.tileLayer(url, {
       attribution: cfg.attribution,
       maxZoom: cfg.maxZoom,
       keepBuffer: 2,
       updateWhenIdle: true,
       crossOrigin: true,
     }).addTo(map);
-  }, [styleVariant, baseMap]);
+  }, [styleVariant, baseMap, resolvedTheme]);
 
   // Heatmap + barangay markers
   useEffect(() => {

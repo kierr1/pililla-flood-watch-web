@@ -128,7 +128,21 @@
     --sidebar-accent-foreground: 195 95% 28%;
     --sidebar-border: 210 18% 82%;
     --sidebar-ring: 195 95% 34%;
+
+    /* Darker status colors so warnings stay readable on white */
+    --risk-low: 205 90% 34%;
+    --risk-moderate: 35 100% 29%;
+    --risk-high: 20 95% 38%;
+    --risk-critical: 0 75% 43%;
+    --success: 145 75% 27%;
+    --warning: 35 100% 29%;
+    --destructive: 0 75% 43%;
+    --glow-primary: 0 0 12px hsl(var(--primary) / 0.18);
+    --glow-critical: 0 0 18px hsl(var(--risk-critical) / 0.3);
   }
+
+  html.light .text-glow, html.light .text-glow-critical { text-shadow: none; }
+  html.light .leaflet-tooltip.gis-label { text-shadow: 0 0 4px #fff, 0 0 4px #fff; }
 }
 
 @layer base {
