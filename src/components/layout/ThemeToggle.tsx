@@ -5,8 +5,8 @@ import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const FADE_MS = 800;
-const HOLD_MS = 600;
+const FADE_MS = 250;
+const HOLD_MS = 80;
 const OVERLAY_COLOR = { light: "hsl(210 30% 97%)", dark: "hsl(222 47% 4%)" };
 
 export default function ThemeToggle({ className }: { className?: string }) {
