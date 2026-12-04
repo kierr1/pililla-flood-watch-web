@@ -79,11 +79,11 @@ export default function LiveCameraPlayer() {
       <div className="relative aspect-video w-full">
         <video ref={video} autoPlay playsInline muted controls className="h-full w-full object-contain" style={{ transform: "rotate(180deg)" }} />
         {status !== "Live" && <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/70 p-6 text-center">
-          <VideoOff className="h-8 w-8 text-muted-foreground" />
-          <p className="text-sm text-foreground">{status}</p>
+          <VideoOff className="h-8 w-8 text-white/70" />
+          <p className="text-sm text-white">{status}</p>
         </div>}
       </div>
-      <p className="px-3 py-2 text-xs text-muted-foreground">{status === "Live" ? "Live Raspberry Pi camera" : status}</p>
+      <p className="px-3 py-2 text-xs text-white/70">{status === "Live" ? "Live Raspberry Pi camera" : status}</p>
     </div>
   );
 }
